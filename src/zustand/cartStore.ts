@@ -10,39 +10,25 @@ const useCartStore = create<CartStoreStateType & CartStoreActionsType>()(
       addToCart: (product) =>
         set((state) => {
           const existingIndex = state.cart.findIndex(
-            (p) =>
-              p.id === product.id &&
-              p.selectedSize === product.selectedSize &&
-              p.selectedColor === product.selectedColor
+            (p) => p.id === product.id && p.selectedSize === product.selectedSize && p.selectedColor === product.selectedColor
           )
 
+          // If the product already exists in the cart, update its quantity
           if (existingIndex !== -1) {
             const updatedCart = [...state.cart]
             updatedCart[existingIndex].quantity += product.quantity || 1
             return { cart: updatedCart }
           }
 
+          // If the product doesn't exist in the cart, add it
           return {
-            cart: [
-              ...state.cart,
-              {
-                ...product,
-                quantity: product.quantity || 1,
-                selectedSize: product.selectedSize,
-                selectedColor: product.selectedColor,
-              },
-            ],
+            cart: [ ...state.cart, { ...product } ]
           }
         }),
       removeFromCart: (product) =>
         set((state) => ({
           cart: state.cart.filter(
-            (p) =>
-              !(
-                p.id === product.id &&
-                p.selectedSize === product.selectedSize &&
-                p.selectedColor === product.selectedColor
-              )
+            (p) => !(p.id === product.id && p.selectedSize === product.selectedSize && p.selectedColor === product.selectedColor)
           ),
         })),
       clearCart: () => set({ cart: [] }),
